@@ -19,14 +19,21 @@ Python 3.11 · NLTK · scikit-learn · Streamlit · SQLite · Java · uv
 
 ## 项目结构
 
-| 文件 | 功能 |
-|---|---|
-| `prepare_pilot.py` | 数据筛选与样本构建 |
-| `preprocess_feedback.py` | 文本预处理 |
-| `import_feedback.py` | 相似度检索、SVD 降维与评估 |
-| `feedback_collocations.py` | 词语搭配分析 |
-| `app.py` | 可视化分诊工作台与数据管理 |
-| `ReviewExportCheck.java` | 导出数据一致性校验 |
+```text
+ai-feedback-triage/
+├── README.md                    # 项目介绍和运行说明
+├── pyproject.toml               # Python 项目及依赖配置
+├── uv.lock                      # 依赖版本锁定
+├── .gitignore                   # 排除无需上传的文件
+│
+├── app.py                       # 人工复核界面、存储与导出
+├── prepare_pilot.py             # 数据筛选与样本构建
+├── preprocess_feedback.py       # 文本预处理
+├── import_feedback.py           # 相似反馈检索、SVD 与评估
+├── feedback_collocations.py     # 词语搭配分析
+├── ReviewExportCheck.java       # 导出数据一致性校验
+└── feedback_eval_labels.csv     # 评估用相关性标注
+```
 
 ## 运行方式
 
