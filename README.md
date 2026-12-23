@@ -39,11 +39,10 @@ ai-feedback-triage/
 
 ## 运行方式
 
-准备 Python 3.11 或更高版本与 uv。仓库不含评论正文及样本数据，请在确认许可后自行获取原始数据集，保存为项目根目录的 `reviews_all_GenAI.csv`。依赖配置已加入 Streamlit；由于现有锁文件尚未更新，请联网执行 `uv lock` 后安装依赖：
+准备 Python 3.11 或更高版本与 uv。仓库不含评论正文及样本数据，请在确认许可后自行获取原始数据集，保存为项目根目录的 `reviews_all_GenAI.csv`。使用锁文件安装项目依赖（已包含 Streamlit）：
 
 ```bash
-uv lock
-uv sync
+uv sync --locked
 uv run python -m nltk.downloader punkt_tab
 uv run python prepare_pilot.py
 ```
