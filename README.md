@@ -1,61 +1,65 @@
 # 英文用户反馈智能分析与问题分诊系统
 
-以 ChatGPT 英文评论为例，通过相似反馈检索辅助产品运营人员查找历史评论、人工复核并整理跟进记录。
+## 项目简介
 
-## 系统架构
+面向海外 AI 产品的用户反馈处理场景，以 ChatGPT 英文用户反馈为例，构建集文本分析、相似反馈检索、人工分诊和数据校验于一体的系统原型。
 
-```mermaid
-flowchart TD
-    A["原始评论数据 CSV"] --> B["样本准备：筛选、按日期切分、去重"]
-    B --> C["历史评论与模拟新反馈 CSV"]
-    C --> D["字段校验与文本预处理"]
-    D --> E["TF-IDF 向量化与余弦相似度"]
-    E --> F["输出最多 3 条相似历史评论"]
-    F --> G["Streamlit 人工复核"]
-    G --> H["SQLite 保存复核决定"]
-    G --> I["导出反馈明细与问题汇总"]
-    I --> J["Java 校验导出数据"]
-    D --> K["SVD 降维对比与实验评估"]
-    C --> L["词语搭配分析"]
-```
+## 核心功能
 
-**输入：** 评论 CSV，按日期划分为历史评论和模拟新反馈。  
-**输出：** 相似历史评论候选、人工复核记录、反馈明细及问题汇总。
+- **数据处理：** 数据筛选、时间切分、去重及有效性校验。
+- **自然语言处理：** 分句、分词、文本标准化及 Bigram-PMI 词语搭配分析。
+- **相似度检索：** 基于 TF-IDF 和余弦相似度实现历史反馈 Top-3 检索。
+- **降维与评估：** 基于 Truncated SVD 实现矩阵降维，通过 Hit@3 对比检索效果。
+- **人工分诊：** 支持关联已有问题、登记新问题及待复核。
+- **数据管理：** SQLite 持久化存储、反馈明细与问题汇总导出、Java 数据一致性校验。
 
-系统目前提供人工辅助分诊，**尚未实现自动分类、团队分发或自动关闭问题**。历史评论按日期选取，并不代表已被产品团队采纳。
+## 技术栈
 
-## 代码结构
+Python 3.11 · NLTK · scikit-learn · Streamlit · SQLite · Java · uv
 
-```text
-.
-├── app.py                     # 复核界面、SQLite 存储与结果导出
-├── prepare_pilot.py           # 筛选数据并构建样本
-├── preprocess_feedback.py     # 分句、分词与文本清洗
-├── import_feedback.py         # 数据校验、相似检索与评估
-├── feedback_collocations.py   # 相邻词对与 PMI 分析
-├── ReviewExportCheck.java     # 校验明细与汇总数据
-├── feedback_eval_labels.csv   # 评估样本的相关性标注
-├── pyproject.toml             # Python 项目与依赖配置
-├── uv.lock                    # 已锁定的依赖
-└── .gitignore                 # 排除环境、数据与运行产物
-```
+## 项目结构
 
-## 数据与运行
+| 文件 | 功能 |
+|---|---|
+| `prepare_pilot.py` | 数据筛选与样本构建 |
+| `preprocess_feedback.py` | 文本预处理 |
+| `import_feedback.py` | 相似度检索、SVD 降维与评估 |
+| `feedback_collocations.py` | 词语搭配分析 |
+| `app.py` | 可视化分诊工作台与数据管理 |
+| `ReviewExportCheck.java` | 导出数据一致性校验 |
 
-原始评论及样本暂未上传；数据来源：[Mendeley Data 数据集](https://doi.org/10.17632/dnkdxxdpzk.1)。确认许可后自行获取原始数据，将其保存为项目根目录的 `reviews_all_GenAI.csv`。
+## 运行方式
 
-需要 Python 3.11 或更高版本和 uv。现有依赖配置尚未包含 Streamlit，可在本地执行：
+安装项目依赖及 NLTK 数据：
 
 ```bash
-uv add streamlit
+uv sync
 uv run python -m nltk.downloader punkt_tab
-uv run python prepare_pilot.py
+```
+
+执行相似反馈检索：
+
+```bash
 uv run python import_feedback.py
+```
+
+执行评估实验：
+
+```bash
+uv run python import_feedback.py --eval
+```
+
+启动分诊工作台：
+
+```bash
 uv run python -m streamlit run app.py
 ```
 
-评估模式依次运行 `uv run python prepare_pilot.py --eval` 和 `uv run python import_feedback.py --eval`。普通模式先运行 `import_feedback.py`，生成 `feedback_matches.csv` 后再启动界面。
+## 数据与实验
 
-## 实验范围
+- 原始数据集：70,000 条生成式 AI 产品评论，其中包含 10,000 条 ChatGPT 评论。
+- 单组实验样本：15 条历史反馈、5 条模拟新到反馈。
+- 评估方法：TF-IDF 与 SVD 检索结果对比、Hit@3。
+- 数据来源：https://doi.org/10.17632/dnkdxxdpzk.1
 
-当前试验包含 15 条历史评论和 5 条模拟新反馈；现有评估文件只标注了一条查询的相关历史评论，结果不足以证明系统在实际业务中的准确率或分流效果。
+当前项目为功能验证原型，尚需扩大评估样本与人工标注规模，以进一步验证检索效果。
