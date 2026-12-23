@@ -1,0 +1,8 @@
+[project]
+name = "16"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = [
+    "nltk>=3.10.4",
+    "scikit-learn>=1.9.1",
+]
