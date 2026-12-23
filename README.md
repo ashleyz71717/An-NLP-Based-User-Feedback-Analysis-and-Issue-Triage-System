@@ -33,15 +33,17 @@ ai-feedback-triage/
 ├── data/
 │   └── feedback_eval_labels.csv # 评估用相关性标注
 └── java/
-    └── ReviewExportCheck.java   # 导出数据一致性校验
+    ├── ReviewExportCheck.java   # 导出数据一致性校验
+    └── TriageSummary.java       # 读取并展示分诊摘要
 ```
 
 ## 运行方式
 
-准备 Python 3.11 或更高版本与 uv。仓库不含评论正文及样本数据，请在确认许可后自行获取原始数据集，保存为项目根目录的 `reviews_all_GenAI.csv`。原配置未包含 Streamlit，可在本地添加后运行：
+准备 Python 3.11 或更高版本与 uv。仓库不含评论正文及样本数据，请在确认许可后自行获取原始数据集，保存为项目根目录的 `reviews_all_GenAI.csv`。依赖配置已加入 Streamlit；由于现有锁文件尚未更新，请联网执行 `uv lock` 后安装依赖：
 
 ```bash
-uv add streamlit
+uv lock
+uv sync
 uv run python -m nltk.downloader punkt_tab
 uv run python prepare_pilot.py
 ```
@@ -64,6 +66,14 @@ uv run python import_feedback.py --eval
 ```bash
 uv run python -m streamlit run app.py
 ```
+
+展示评估模式生成的分诊摘要（从项目根目录运行，需要 Java 11 或更高版本的 JDK）：
+
+```bash
+java java/TriageSummary.java
+```
+
+也可在命令末尾指定其他 TSV 路径。
 
 ## 数据与实验
 
