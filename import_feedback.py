@@ -197,7 +197,7 @@ relevant_ids_by_query = {}
 hits_at_3 = {"TF-IDF": 0, "SVD": 0}
 
 if run_evaluation:
-    labels_path = csv_path.with_name("feedback_eval_labels.csv")
+    labels_path = Path(__file__).resolve().parent / "data" / "feedback_eval_labels.csv"
     with labels_path.open(encoding="utf-8-sig", newline="") as labels_file:
         for label in csv.DictReader(labels_file):
             relevant_ids_by_query.setdefault(label["incoming_id"], set()).add(

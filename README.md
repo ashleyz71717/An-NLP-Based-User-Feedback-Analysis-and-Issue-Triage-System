@@ -22,26 +22,28 @@ Python 3.11 · NLTK · scikit-learn · Streamlit · SQLite · Java · uv
 ```text
 ai-feedback-triage/
 ├── README.md                    # 项目介绍和运行说明
-├── pyproject.toml               # Python 项目及依赖配置
+├── pyproject.toml               # Python 项目与依赖配置
 ├── uv.lock                      # 依赖版本锁定
 ├── .gitignore                   # 排除无需上传的文件
-│
 ├── app.py                       # 人工复核界面、存储与导出
 ├── prepare_pilot.py             # 数据筛选与样本构建
 ├── preprocess_feedback.py       # 文本预处理
 ├── import_feedback.py           # 相似反馈检索、SVD 与评估
 ├── feedback_collocations.py     # 词语搭配分析
-├── ReviewExportCheck.java       # 导出数据一致性校验
-└── feedback_eval_labels.csv     # 评估用相关性标注
+├── data/
+│   └── feedback_eval_labels.csv # 评估用相关性标注
+└── java/
+    └── ReviewExportCheck.java   # 导出数据一致性校验
 ```
 
 ## 运行方式
 
-安装项目依赖及 NLTK 数据：
+准备 Python 3.11 或更高版本与 uv。仓库不含评论正文及样本数据，请在确认许可后自行获取原始数据集，保存为项目根目录的 `reviews_all_GenAI.csv`。原配置未包含 Streamlit，可在本地添加后运行：
 
 ```bash
-uv sync
+uv add streamlit
 uv run python -m nltk.downloader punkt_tab
+uv run python prepare_pilot.py
 ```
 
 执行相似反馈检索：
@@ -50,9 +52,10 @@ uv run python -m nltk.downloader punkt_tab
 uv run python import_feedback.py
 ```
 
-执行评估实验：
+执行评估实验（先生成评估样本）：
 
 ```bash
+uv run python prepare_pilot.py --eval
 uv run python import_feedback.py --eval
 ```
 
