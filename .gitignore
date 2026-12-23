@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+.idea/
+*.class
+*.db
+.env
+reviews_all_GenAI.csv
+chatgpt_feedback_pilot.csv
+chatgpt_feedback_eval.csv
+feedback_matches*.csv
+feedback_review_details*.csv
+feedback_issue_summary.csv
+triage_*.tsv
