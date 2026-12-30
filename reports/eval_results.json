@@ -1,0 +1,230 @@
+{
+  "generated_at": "2026-12-30T03:13:32.465389+00:00",
+  "n_labeled": 150,
+  "n_existing_issue": 41,
+  "n_new_issue": 109,
+  "label_distribution": {
+    "praise": 55,
+    "bug": 54,
+    "other": 36,
+    "feature_request": 5
+  },
+  "results": {
+    "B0_tfidf_rule": {
+      "n": 150,
+      "classification_accuracy": 0.5067,
+      "macro_f1": 0.3198,
+      "macro_f1_ci": [
+        0.2669,
+        0.3725
+      ],
+      "per_class": {
+        "bug": {
+          "precision": 1.0,
+          "recall": 0.389,
+          "f1": 0.56
+        },
+        "feature_request": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "question": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "praise": {
+          "precision": 0.875,
+          "recall": 0.382,
+          "f1": 0.532
+        },
+        "other": {
+          "precision": 0.347,
+          "recall": 0.944,
+          "f1": 0.507
+        }
+      },
+      "confusion_matrix": [
+        [
+          21,
+          1,
+          5,
+          1,
+          26
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          4
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          21,
+          34
+        ],
+        [
+          0,
+          0,
+          1,
+          1,
+          34
+        ]
+      ],
+      "hit_at_1": 0.4146,
+      "hit_at_3": 0.5854,
+      "hit_at_3_ci": [
+        0.4146,
+        0.7323
+      ],
+      "mrr": 0.4878,
+      "exact_issue_link_accuracy": 0.4146,
+      "new_issue_recall": 0.3119,
+      "expected_action_accuracy": 0.34,
+      "expected_action_ci": [
+        0.2667,
+        0.4133
+      ],
+      "auto_coverage": 0.4,
+      "auto_precision": 0.85,
+      "human_review_rate": 0.6,
+      "human_reasons": {
+        "low_type_conf": 46,
+        "too_little_detail": 4,
+        "too_short": 18,
+        "low_conf_or_close_call": 16,
+        "risk_flag": 6
+      },
+      "tokens_total": 0,
+      "tokens_per_100": 0,
+      "p50_latency_ms": 0,
+      "p95_latency_ms": 1
+    },
+    "B1_bm25_rrf_rule": {
+      "n": 150,
+      "classification_accuracy": 0.5067,
+      "macro_f1": 0.3198,
+      "macro_f1_ci": [
+        0.2669,
+        0.3725
+      ],
+      "per_class": {
+        "bug": {
+          "precision": 1.0,
+          "recall": 0.389,
+          "f1": 0.56
+        },
+        "feature_request": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "question": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "praise": {
+          "precision": 0.875,
+          "recall": 0.382,
+          "f1": 0.532
+        },
+        "other": {
+          "precision": 0.347,
+          "recall": 0.944,
+          "f1": 0.507
+        }
+      },
+      "confusion_matrix": [
+        [
+          21,
+          1,
+          5,
+          1,
+          26
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          4
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          21,
+          34
+        ],
+        [
+          0,
+          0,
+          1,
+          1,
+          34
+        ]
+      ],
+      "hit_at_1": 0.4146,
+      "hit_at_3": 0.5854,
+      "hit_at_3_ci": [
+        0.4146,
+        0.7323
+      ],
+      "mrr": 0.5183,
+      "exact_issue_link_accuracy": 0.4146,
+      "new_issue_recall": 0.0,
+      "expected_action_accuracy": 0.34,
+      "expected_action_ci": [
+        0.2667,
+        0.4133
+      ],
+      "auto_coverage": 0.4,
+      "auto_precision": 0.85,
+      "human_review_rate": 0.6,
+      "human_reasons": {
+        "low_type_conf": 46,
+        "too_little_detail": 4,
+        "too_short": 18,
+        "low_conf_or_close_call": 16,
+        "risk_flag": 6
+      },
+      "tokens_total": 0,
+      "tokens_per_100": 0,
+      "p50_latency_ms": 0,
+      "p95_latency_ms": 1
+    }
+  },
+  "paired_bootstrap": {
+    "B1_bm25_rrf_rule_minus_B0_tfidf_rule": {
+      "macro_f1_diff": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hit3_diff": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  }
+}

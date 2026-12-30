@@ -1,10 +1,22 @@
 .venv/
 __pycache__/
+*.py[cod]
 .idea/
 *.class
 *.db
 .env
+.pytest_cache/
+
+# 原始 27MB 数据集（CC BY 4.0，按需从 Mendeley Data 下载后放入 data/raw/）
 reviews_all_GenAI.csv
+data/raw/
+
+# 运行产物与缓存
+data/llm_cache.jsonl
+data/llm_usage.jsonl
+data/decisions_*.csv
+
+# v0 遗留产物
 chatgpt_feedback_pilot.csv
 chatgpt_feedback_eval.csv
 feedback_matches*.csv

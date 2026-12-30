@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use the dataset or evaluation fixtures, please cite the original dataset."
+title: "AI Feedback Triage: evidence-first English AI-app feedback classification and issue routing"
+authors:
+  - family-names: "Zhong"
+    given-names: "Xiaoting"
+    alias: "ashleyz717"
+version: 1.0.0
+license: MIT
+references:
+  - type: dataset
+    title: "User Perception of Generative AI in Mobile Applications: Google Play Store Reviews Dataset"
+    authors:
+      - family-names: Özen
+        given-names: Üstün
+      - family-names: Demir
+        given-names: Fatih
+    year: 2026
+    doi: 10.17632/dnkdxxdpzk.1
+    license: CC-BY-4.0
+    url: https://doi.org/10.17632/dnkdxxdpzk.1

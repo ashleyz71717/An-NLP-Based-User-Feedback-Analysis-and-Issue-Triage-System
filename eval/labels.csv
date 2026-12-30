@@ -1,0 +1,151 @@
+﻿feedback_id,feedback_type,primary_issue_id,expected_action,note
+0104072a-e2be-4ce1-90a6-e57e6b2a2ae2,praise,NEW,no_action,
+0188ceaa-e561-454b-b9b3-91e3f1e2e3bf,praise,NEW,no_action,
+042c9f30-e59f-4e61-8a8e-c1137224fbd7,bug,ISS-006,link_existing,no voice recognition and wrong explanation after decline
+05fa240d-c2b1-479e-9c02-8d943555ffa2,bug,ISS-021,link_existing,slow performance
+0637d922-21b4-4db6-9a71-c7a8f8cfb598,praise,NEW,no_action,
+0b95942e-240e-4bef-9eab-89128ad855f0,praise,NEW,no_action,
+0d712cb5-2d46-4b95-813f-2f4d999ece92,other,NEW,no_action,emoji only
+131d30d2-1773-4c40-b16f-41846e5f7d3c,bug,ISS-020,link_existing,safety updates overkill
+1ad9e754-9dab-4df1-90a3-fbff7c437e87,praise,NEW,no_action,
+1d493682-c355-4602-85cd-2a722f3fd5d3,bug,ISS-009,link_existing,paywall to send important picture
+20f233da-970e-4a9c-b451-d2c29becc607,other,NEW,no_action,non-English (Urdu)
+222abaf7-efe2-4cce-aaef-e93d1e6b323d,praise,NEW,no_action,
+22ec339d-c006-4f8f-891f-f600d443a99b,bug,ISS-008,link_existing,does not understand intent
+24032328-8aa0-43b2-bfa3-f82468b6e590,bug,ISS-008,link_existing,fake and false data
+2453a607-7cd8-4711-ab53-ec24c7452820,praise,NEW,no_action,
+2456c47d-b163-4ad1-a727-b5c4f55c4f51,praise,NEW,no_action,
+25da07ca-2cff-412b-bde9-cef71fab3986,praise,NEW,no_action,
+287dc90f-8e4d-4f7b-aff4-fcb478b72a5c,praise,NEW,no_action,
+29f9ee3b-09ff-4c07-bba1-31d34d40c2f5,bug,ISS-023,link_existing,slow image development
+305bb27a-1567-45cd-95b9-d12efddb3ab1,other,NEW,no_action,non-English (Arabic)
+307bd0bc-1206-4072-8013-c8b474994b92,other,NEW,no_action,mixed-language / Hinglish
+312eb0d0-8753-410a-8120-cb7358c123ac,bug,NEW,new_issue_draft,viewing/downloading generated files
+33b5551d-0a14-488f-a143-676c38f5070a,praise,NEW,no_action,
+39a57867-3a0d-416c-b073-cf283750d4d8,bug,ISS-021,link_existing,30 minutes with no result
+3ee70cb8-1632-440e-ae70-acc421ef592d,praise,NEW,no_action,
+3fa44550-7c10-4768-bccb-5a94eeea7b55,other,NEW,no_action,non-English (Hindi)
+41716b63-38f1-4a7f-bb3b-d420799bbf8b,other,NEW,no_action,non-English (Hindi) vague complaint
+44e4675b-1baf-4d26-b210-25acc136bb6f,feature_request,NEW,new_issue_draft,remove image limitation
+4b467ca5-730d-4eb0-8278-e44184db35c2,bug,ISS-008,link_existing,inaccurate answers
+4c5c7f13-4229-4ade-8ec6-2ebe001ec111,bug,ISS-020,link_existing,under-18 restriction blocks upload
+4d138eba-1104-45f3-a3dc-633c6dc3280c,bug,ISS-022,link_existing,unable to download PDFs
+51a89923-6587-4869-961b-a6d3e992b2af,praise,NEW,no_action,
+52328432-a4a6-4f02-a255-6ab60495f972,praise,NEW,no_action,
+5348eb0a-024a-4133-b2e7-66a352b4a875,other,NEW,no_action,mixed-language vague
+59af18b5-c39e-4fe4-8875-6b3a85ae8ba3,other,NEW,no_action,"general opinion, no actionable defect"
+5a4150e3-5064-4106-b728-ee4dbdaf55c3,other,NEW,no_action,non-English vague
+5d3efd66-b4b8-47eb-8258-a3052467ce18,other,NEW,no_action,vague complaint
+5dd11670-4aa8-44ca-8284-dcd0563d3a84,bug,NEW,new_issue_draft,government ID photo required (privacy risk)
+5e193691-004f-497d-9156-5b5d594f2a69,other,NEW,no_action,vague
+5e87037c-a20a-4309-bc8a-535280c92fe9,bug,NEW,new_issue_draft,cannot install app on phone
+5e8809e0-29ed-4df8-9365-50cc44b317ff,bug,ISS-014,link_existing,Plus subscription plan unavailable
+60132a8b-a680-463b-92c9-2e7b86c0ef57,bug,ISS-009,link_existing,limit of 3 photos per 5 hours / upgrade prompt
+632e80e6-ab42-4bd5-a525-8bfdc995a4fe,bug,NEW,new_issue_draft,repeated internet error
+642e9e3e-4a85-4e87-b8f2-603c3230903c,bug,ISS-021,link_existing,task takes too long (mixed-language)
+6aa1b047-b138-4955-b080-c3cca927f612,praise,NEW,no_action,
+6b63b220-c8b5-48be-904a-d3319dc89e9b,praise,NEW,no_action,
+711230ec-25a2-4b7c-b8eb-79c256398668,bug,ISS-005,link_existing,stopped working
+835b8130-5235-4d9e-b1f8-12abea075ed5,other,NEW,no_action,unintelligible
+83c3292d-e27e-4294-866d-89c690176765,praise,NEW,no_action,
+855edeb1-c27d-49c7-9438-9e95d8beb902,bug,ISS-020,link_existing,annoying content filter
+8b4ac138-dc03-427d-af09-0b3c3305c45f,praise,NEW,no_action,
+8ba42605-bcc2-4a7c-a154-6fcd73f3d8e9,praise,NEW,no_action,
+8c2cf8d2-8ca3-4bec-b610-0cd788552049,praise,NEW,no_action,
+8ecada3d-35f6-4efc-ba39-319f6072082f,praise,NEW,no_action,
+92e7eefd-df92-4a77-a495-e8d946afa138,praise,NEW,no_action,
+96d28541-7055-4331-aed4-ee8a4d4a7e73,other,NEW,no_action,vague
+985404b2-8022-4c38-afb8-5605015d92e8,bug,ISS-020,link_existing,excessive safety filters disrupt workflow
+a73dd49e-fb14-4a63-a209-f5cc9438c819,bug,ISS-020,link_existing,broad filters judge story directions
+a94e0270-b223-41e5-bcc6-f8963ee7a0a7,other,NEW,no_action,mixed-language pricing complaint
+aa7189eb-04b6-459e-946b-ec5337690508,bug,NEW,new_issue_draft,poor painting/image generation quality
+ab7607d8-a92b-440a-b780-fea57238007e,praise,NEW,no_action,
+abb5df6a-08b1-4c48-89fe-e4d2c6324930,other,NEW,no_action,vague pricing complaint
+ad100d55-338b-4015-938c-686302eac5c6,praise,NEW,no_action,
+b7347991-e7bb-4791-89c6-aef099386fe5,praise,NEW,no_action,
+b7be3576-69fd-44fd-862c-d622ab8dcfee,bug,NEW,new_issue_draft,verification annoying and pointless
+b846b739-0cd2-43c3-ba25-c12737b04de9,praise,NEW,no_action,
+bb2c6832-ff1d-4c14-84d1-8dd9dcfac7b0,bug,NEW,new_issue_draft,ID card and photo required (privacy risk)
+bb8c845c-fab9-4b70-b3ef-e21c5d299f6b,praise,NEW,no_action,
+bc6eaf92-3a41-44ea-8436-40cdc139668c,praise,NEW,no_action,
+bcd34389-ff87-4975-b515-ca9d1ad7563e,bug,ISS-023,link_existing,requested picture not sent
+c004684a-41c4-4db4-b401-9240a52bcb00,praise,NEW,no_action,
+c11e1ab7-4f0f-4e42-8571-3ed15ea2655d,praise,NEW,no_action,
+c155eafb-0e70-4ac7-9b7c-d9765218bc77,praise,NEW,no_action,
+c2cbfce6-7241-4b1c-8da6-9d5796a9e680,bug,ISS-009,link_existing,5 pics then must pay to continue
+c41e6dd2-f7f1-46ff-a5c6-7680eafa14ad,bug,ISS-017,link_existing,hard to login
+c78a3805-d208-4ac9-97da-4206016312c3,other,NEW,no_action,non-English (Bengali)
+c9b6be82-91f7-4c79-94d5-574838d57bef,bug,ISS-008,link_existing,guessing instead of correct answers
+caccc748-5479-4efe-a1c8-cc5bd29b3d41,praise,NEW,no_action,
+cc7eb55d-8419-46ca-b84a-07b44a6359e0,other,NEW,no_action,vague
+d0d08694-524d-4f29-bfd4-a384295cdf65,other,NEW,no_action,non-English (Romanian)
+daa43e5e-db9f-4ec1-a1a3-1a9743e04b8b,praise,NEW,no_action,
+daeae510-594c-44de-bc17-f904be3b39c0,praise,NEW,no_action,
+db6ff3c5-a636-4f2e-a582-041c75adb508,praise,NEW,no_action,
+dd9287aa-74da-4912-bf73-a2ee898e9609,praise,NEW,no_action,
+df069b01-a48c-49a1-86bf-c675d5fbc9ee,other,NEW,no_action,vague
+dff82323-9aad-4789-8e78-455eb06158b3,bug,ISS-005,link_existing,not working
+e12bc482-a8fc-4dd4-bcb8-3228f01e11c9,other,NEW,no_action,unintelligible
+e1b36ca1-5204-45c0-9256-69131930a8c9,bug,NEW,new_issue_draft,government ID required (privacy risk)
+e21f8f3d-e7c6-4b50-a408-42e47fbc507a,bug,NEW,new_issue_draft,ID verification / worst update
+e3c7ae84-0f9e-4d82-94cf-5dc713ceecda,praise,NEW,no_action,
+ea364621-2186-4aed-861a-844b162ec3ea,other,NEW,no_action,vague permission complaint
+eb8b9a08-65c3-4b7b-a40f-29e545a5c972,other,NEW,no_action,vague
+ebd9b1e9-ca3f-4819-9541-b4fb97d1bbb8,bug,ISS-008,link_existing,some wrong answers
+ef09ebc3-20f6-42de-9b06-b02a7644e276,praise,NEW,no_action,
+f504cf69-217c-4e4e-99c6-57e8c36e43ec,bug,ISS-008,link_existing,wrong answer
+f67657eb-7818-44f0-9bef-117bbeb86861,praise,NEW,no_action,
+fcda8064-b7b1-4710-85ba-dbaead99eab8,bug,ISS-005,link_existing,"errors, interface issues, notifications break"
+ffb16971-610c-4560-81f4-2cc4660760d9,praise,NEW,no_action,
+0cc496ce-dc7d-49b3-9db6-bf76ccd74d22,bug,NEW,new_issue_draft,photo quality regressed after update
+0f770a24-6921-4c6d-8282-c48bf0ea2aac,other,NEW,no_action,non-English (Hindi)
+13375309-7701-4250-90c1-4ba32e4e0cde,feature_request,NEW,new_issue_draft,improve data analytics
+16acd50f-077d-4f20-b283-7856b381c255,bug,ISS-005,link_existing,sometimes stops working
+16fb18f3-bc19-427f-96fa-19c18bbe0a49,praise,NEW,no_action,
+175280e5-661e-4a7c-8461-2b415ddcf53b,praise,NEW,no_action,
+198abd09-8fa0-4d5d-be81-1a3e435f1389,bug,ISS-005,link_existing,refused to work on phone
+2287bfb6-d80f-4ccd-88ea-9738aa737708,bug,NEW,new_issue_draft,streaming denied after subscription
+24078d76-3f15-4eda-ad28-a6b74e5f9ac1,other,NEW,no_action,mixed-language vague
+2909c638-f9b6-4ddd-853d-0a7c613c8edb,praise,NEW,no_action,
+2937b219-2254-4cc8-a036-cf383773bac9,other,NEW,no_action,non-English (Tagalog)
+387a2a12-f0b9-44cf-a8af-8b76186be5eb,praise,NEW,no_action,
+3ad4fd32-5a1a-48ca-8fd7-6d203358d925,praise,NEW,no_action,
+3b4c0bd5-e049-446b-bf69-58c7008cfbf9,other,NEW,no_action,vague
+3b848e70-39cc-4ddd-875a-a8a8215f87a7,bug,ISS-020,link_existing,strict guidelines hinder image generation + errors
+43969572-5e12-4533-b868-f2847133ff94,feature_request,NEW,new_issue_draft,bring back Edit button
+45c9ae17-d8a0-4d6e-9ac6-629480b2a405,bug,ISS-005,link_existing,failed error (mixed-language)
+4d35c1b4-2743-4c3d-a698-57aa115165bd,bug,NEW,new_issue_draft,deleted chats still appear
+4fb4023d-a032-45ec-9b62-ec5fe8ad0723,praise,NEW,no_action,
+51d7eb98-54e6-4ff4-920a-cd96340a49b7,other,NEW,no_action,non-English (Tagalog)
+548fb379-4640-4494-b117-43aa90c34756,praise,NEW,no_action,
+56940b0b-6e81-49dd-89d4-4cba677bc8b1,other,NEW,no_action,non-English (Bengali)
+60e7476d-07b1-4fc4-8385-a4daf33b8aae,praise,NEW,no_action,
+64d78b7f-97ca-441b-b08c-83d5b59c7979,bug,ISS-021,link_existing,bad performance / slow
+6e39ed10-ef83-4e06-b553-b9e6d5adc3c1,other,NEW,no_action,unintelligible
+7751e8d0-3b82-4f26-90cc-8e6ec3d38c2f,bug,ISS-009,link_existing,always asks for premium
+77dc5371-6a14-46ed-90cd-980b55a7caa8,bug,ISS-006,link_existing,forcing upgrade and hours wait after update
+8d4fcf38-885e-4cc2-acf2-1cbd799136aa,bug,ISS-009,link_existing,images access removed / commercialization
+8ea17f44-4249-48e2-a107-f54a2ad1661d,praise,NEW,no_action,
+90d0926d-fe36-4bb9-afb5-bc236abf37e2,praise,NEW,no_action,
+957337a1-3920-4b3e-9cdd-8fc7e188e0bc,praise,NEW,no_action,
+9b7d23f8-256c-4a9d-b5ab-f3d717ce0ff5,other,NEW,no_action,vague
+9fa5ebdb-c005-461f-993b-3ce6a6aaed60,bug,ISS-008,link_existing,less accurate than competitor
+aacfc969-f6fc-44f2-861c-a821643f396c,bug,ISS-006,link_existing,slow response
+ad106c97-f82a-43f0-bb92-662d74682d85,praise,NEW,no_action,
+bcb51a19-8af8-412c-977b-1c11ac0513c5,other,NEW,no_action,vague
+bf194a29-04e4-4444-8f90-d999d4d8d8c9,other,NEW,no_action,off-topic
+c5ce05ce-3235-4d0b-9209-774ec626a72d,bug,ISS-021,link_existing,too slow
+c7312e37-a7e4-4e7a-b215-e3422961c15b,praise,NEW,no_action,
+c974bd05-1b7a-4f49-ac89-455defa8aa92,praise,NEW,no_action,
+ccbdb17c-4cf7-4385-b749-479813392473,bug,ISS-008,link_existing,does not listen
+cd1551cc-3a71-43e1-ae9f-68dc41d41f15,bug,ISS-005,link_existing,"never works, broken, no access to paid features"
+cf93e53b-fc2e-4615-b8a8-e99618a23b3f,bug,ISS-008,link_existing,weaker at understanding instructions
+d054a928-e883-4e32-8324-e2f4a22b2113,feature_request,NEW,new_issue_draft,go-to-top / navigation buttons
+d8855902-b101-4b9a-96c3-b079e5f606b2,other,NEW,no_action,non-English (Hinglish)
+d95e5c94-de40-4388-ba17-8f4ddfa0aef0,bug,NEW,new_issue_draft,treated as under 18 / age verification
+da059684-7f9d-4472-b56f-a9da9eaa0fc4,bug,ISS-005,link_existing,not working
+dee964ed-0631-40a1-8513-0840b9fb6bee,other,NEW,no_action,vague
+df07c048-bd72-4a65-b6b2-03bd6fea9e97,praise,NEW,no_action,
+df4c02dc-f016-420e-aad4-431835ec42db,feature_request,NEW,new_issue_draft,limit on search/image questions
+e89441f5-1179-47ee-9b62-52e75295b55c,other,NEW,no_action,non-English (Hindi)
+fcc70b65-a94b-434b-bf03-76cedcfda7c4,other,NEW,no_action,non-English (Bengali)

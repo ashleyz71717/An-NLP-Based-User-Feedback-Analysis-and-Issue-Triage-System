@@ -1,0 +1,493 @@
+{
+  "metadata": {
+    "source": "Mendeley Data DOI 10.17632/dnkdxxdpzk.1 (CC BY 4.0)",
+    "app_package": "com.openai.chatgpt",
+    "history_cutoff_exclusive": "2025-11-21",
+    "method": "TF-IDF + KMeans on pre-cutoff negative/feature feedback; canonical titles/descriptions manually curated from cluster evidence (offline, no external LLM); keyword-based component/owner mapping; out-of-scope clusters marked and excluded from matching",
+    "candidate_count": 562,
+    "cluster_count": 24,
+    "caveat": "Auto-generated catalog for prototype/evaluation; production catalog must be human-curated."
+  },
+  "issues": [
+    {
+      "issue_id": "ISS-001",
+      "title": "Non-English / Hinglish feedback",
+      "description": "Reviews written in Hindi, Urdu or other non-English languages; out of scope for the English-only v1.",
+      "component": "general",
+      "owner": "Triage Ops",
+      "aliases": [
+        "hai",
+        "nhi",
+        "ho",
+        "se",
+        "aap"
+      ],
+      "example_quotes": [],
+      "first_seen": "2025-11-18",
+      "last_seen": "2025-11-20",
+      "size": 65,
+      "status": "out_of_scope"
+    },
+    {
+      "issue_id": "ISS-002",
+      "title": "Messages or conversations disappear",
+      "description": "Users report that sent messages or entire conversations disappear after updates.",
+      "component": "model_quality",
+      "owner": "Model Quality Team",
+      "aliases": [
+        "update",
+        "message",
+        "make",
+        "model",
+        "now"
+      ],
+      "example_quotes": [
+        "what the actual hell. countless of the messages i keep sending just disappear. im talking entire conversations. someone must be held accountable for this. this is absolutely unacceptable."
+      ],
+      "first_seen": "2025-11-18",
+      "last_seen": "2025-11-20",
+      "size": 37,
+      "status": "open"
+    },
+    {
+      "issue_id": "ISS-003",
+      "title": "Chat and picture usage limits",
+      "description": "Users complain about limits on chats, pictures or attachments.",
+      "component": "model_quality",
+      "owner": "Model Quality Team",
+      "aliases": [
+        "chat",
+        "limit",
+        "like",
+        "chat gpt",
+        "pics"
+      ],
+      "example_quotes": [],
+      "first_seen": "2025-11-18",
+      "last_seen": "2025-11-20",
+      "size": 34,
+      "status": "open"
+    },
+    {
+      "issue_id": "ISS-004",
+      "title": "Photo features not working",
+      "description": "Users report that photo-related features fail or stop working.",
+      "component": "upload_files",
+      "owner": "Files & Attachments Team",
+      "aliases": [
+        "work",
+        "not",
+        "not work",
+        "photo",
+        "issue"
+      ],
+      "example_quotes": [],
+      "first_seen": "2025-11-18",
+      "last_seen": "2025-11-20",
+      "size": 30,
+      "status": "open"
+    },
+    {
+      "issue_id": "ISS-005",
+      "title": "General app malfunction / fix request",
+      "description": "General complaints that the app does not work or needs a fix, without a more specific component.",
+      "component": "general",
+      "owner": "Triage Ops",
+      "aliases": [
+        "thing",
+        "fix",
+        "not",
+        "say",
+        "good"
+      ],
+      "example_quotes": [],
+      "first_seen": "2025-11-18",
+      "last_seen": "2025-11-20",
+      "size": 29,
+      "status": "open"
+    },
+    {
+      "issue_id": "ISS-006",
+      "title": "Responses slower or worse than before",
+      "description": "Users report that model responses became slower, weaker or worse than earlier versions.",
+      "component": "model_quality",
+      "owner": "Model Quality Team",
+      "aliases": [
+        "useful",
+        "time",
+        "much",
+        "worse",
+        "result"
+      ],
+      "example_quotes": [],
+      "first_seen": "2025-11-18",
+      "last_seen": "2025-11-20",
+      "size": 28,
+      "status": "open"
+    },
+    {
+      "issue_id": "ISS-007",
+      "title": "General app quality opinion",
+      "description": "Mixed general praise and criticism without an actionable defect or request.",
+      "component": "general",
+      "owner": "Triage Ops",
+      "aliases": [
+        "good",
+        "not",
+        "not good",
+        "app",
+        "good app"
+      ],
+      "example_quotes": [],
+      "first_seen": "2025-11-18",
+      "last_seen": "2025-11-20",
+      "size": 27,
+      "status": "out_of_scope"
+    },
+    {
+      "issue_id": "ISS-008",
+      "title": "Wrong or irrelevant answers",
+      "description": "Users report inaccurate, wrong, or off-target answers that ignore the prompt.",
+      "component": "model_quality",
+      "owner": "Model Quality Team",
+      "aliases": [
+        "answer",
+        "wrong",
+        "wrong answer",
+        "give",
+        "giv"
+      ],
+      "example_quotes": [
+        "have to describe everything in every detail again and again. don't provide an answer as per requirement even after giving prompt again."
+      ],
+      "first_seen": "2025-11-18",
+      "last_seen": "2025-11-20",
+      "size": 27,
+      "status": "open"
+    },
+    {
+      "issue_id": "ISS-009",
+      "title": "Picture features require upgrade / payment",
+      "description": "Users report that sending or generating pictures prompts an upgrade or subscription payment.",
+      "component": "billing_account",
+      "owner": "Account & Billing Team",
+      "aliases": [
+        "upgrade",
+        "star",
+        "said",
+        "sorry",
+        "app"
+      ],
+      "example_quotes": [
+        "This app cannot be solved with any pictures. It literally asks to upgrade."
+      ],
+      "first_seen": "2025-11-18",
+      "last_seen": "2025-11-20",
+      "size": 26,
+      "status": "open"
+    },
+    {
+      "issue_id": "ISS-010",
+      "title": "Photos sometimes fail to work",
+      "description": "Users report intermittent failures when using pictures or photos.",
+      "component": "general",
+      "owner": "Triage Ops",
+      "aliases": [
+        "work",
+        "dont",
+        "pictur",
+        "sometim",
+        "mak"
+      ],
+      "example_quotes": [],
+      "first_seen": "2025-11-18",
+      "last_seen": "2025-11-20",
+      "size": 25,
+      "status": "open"
+    },
+    {
+      "issue_id": "ISS-011",
+      "title": "Feature and accuracy improvement requests",
+      "description": "Users request better features, accuracy or version improvements.",
+      "component": "ui_ux",
+      "owner": "Mobile UX Team",
+      "aliases": [
+        "featur",
+        "accurate",
+        "version",
+        "need",
+        "pro"
+      ],
+      "example_quotes": [],
+      "first_seen": "2025-11-18",
+      "last_seen": "2025-11-20",
+      "size": 25,
+      "status": "open"
+    },
+    {
+      "issue_id": "ISS-012",
+      "title": "Cannot upload images",
+      "description": "Users are unable to upload or attach images in the app.",
+      "component": "upload_files",
+      "owner": "Files & Attachments Team",
+      "aliases": [
+        "upload",
+        "image",
+        "cant",
+        "upload image",
+        "cant upload"
+      ],
+      "example_quotes": [],
+      "first_seen": "2025-11-18",
+      "last_seen": "2025-11-20",
+      "size": 24,
+      "status": "open"
+    },
+    {
+      "issue_id": "ISS-013",
+      "title": "Cannot send pictures / chat resets",
+      "description": "Users report being unable to send pictures or losing chat continuity after long chats.",
+      "component": "ui_ux",
+      "owner": "Mobile UX Team",
+      "aliases": [
+        "why",
+        "like",
+        "idea",
+        "everyth",
+        "helpful"
+      ],
+      "example_quotes": [
+        "why can't I send pictures and they can't send to me either why and if I chat too much it will start afresh why 😡"
+      ],
+      "first_seen": "2025-11-18",
+      "last_seen": "2025-11-20",
+      "size": 23,
+      "status": "open"
+    },
+    {
+      "issue_id": "ISS-014",
+      "title": "Subscription pricing and plan concerns",
+      "description": "Users complain about subscription cost, payment requirements or plan availability.",
+      "component": "ui_ux",
+      "owner": "Mobile UX Team",
+      "aliases": [
+        "nice",
+        "better",
+        "excellent",
+        "app",
+        "subscription"
+      ],
+      "example_quotes": [],
+      "first_seen": "2025-11-18",
+      "last_seen": "2025-11-20",
+      "size": 21,
+      "status": "open"
+    },
+    {
+      "issue_id": "ISS-015",
+      "title": "Competitor comparison and wait times",
+      "description": "Users compare the app with competitors or complain about waiting.",
+      "component": "ui_ux",
+      "owner": "Mobile UX Team",
+      "aliases": [
+        "ai",
+        "wait",
+        "best ai",
+        "best",
+        "never"
+      ],
+      "example_quotes": [
+        "Grok & Meta AI are far the best. Even Deepseak provides in details within 2 secs."
+      ],
+      "first_seen": "2025-11-18",
+      "last_seen": "2025-11-20",
+      "size": 20,
+      "status": "out_of_scope"
+    },
+    {
+      "issue_id": "ISS-016",
+      "title": "General access / quality complaints",
+      "description": "Mixed complaints about access, quality or performance without a single clear cause.",
+      "component": "billing_account",
+      "owner": "Account & Billing Team",
+      "aliases": [
+        "open",
+        "poor",
+        "open ai",
+        "high",
+        "not"
+      ],
+      "example_quotes": [],
+      "first_seen": "2025-11-18",
+      "last_seen": "2025-11-20",
+      "size": 17,
+      "status": "out_of_scope"
+    },
+    {
+      "issue_id": "ISS-017",
+      "title": "Login and account access problems",
+      "description": "Users report difficulties signing in or accessing their account.",
+      "component": "ui_ux",
+      "owner": "Mobile UX Team",
+      "aliases": [
+        "app",
+        "waste",
+        "mobile",
+        "waste time",
+        "super"
+      ],
+      "example_quotes": [
+        "its a very use ful app butt this app small disadvantage account login"
+      ],
+      "first_seen": "2025-11-18",
+      "last_seen": "2025-11-20",
+      "size": 17,
+      "status": "open"
+    },
+    {
+      "issue_id": "ISS-018",
+      "title": "Delete specific chat / chat management",
+      "description": "Users ask for the option to delete specific chats or manage conversation history.",
+      "component": "model_quality",
+      "owner": "Model Quality Team",
+      "aliases": [
+        "question",
+        "ask",
+        "read",
+        "ask question",
+        "which"
+      ],
+      "example_quotes": [
+        "please add a option in which we delete a specfic chat from oue chats becuase some time we send or ask a question by mistake which is useless"
+      ],
+      "first_seen": "2025-11-19",
+      "last_seen": "2025-11-20",
+      "size": 15,
+      "status": "open"
+    },
+    {
+      "issue_id": "ISS-019",
+      "title": "Memory loss and conversation continuity",
+      "description": "Users report the app forgetting context or breaking ongoing stories/conversations.",
+      "component": "ui_ux",
+      "owner": "Mobile UX Team",
+      "aliases": [
+        "free",
+        "not",
+        "not free",
+        "guys",
+        "anymore"
+      ],
+      "example_quotes": [
+        "I don't know what happened. but you guys messed it up! its having memory issues and I cant even write a proper story with it anymore. im canceling my subscription and going to find another. im so disappointed."
+      ],
+      "first_seen": "2025-11-18",
+      "last_seen": "2025-11-20",
+      "size": 14,
+      "status": "open"
+    },
+    {
+      "issue_id": "ISS-020",
+      "title": "Content restrictions too strict",
+      "description": "Users complain that filters and restrictions block content they want to create.",
+      "component": "ui_ux",
+      "owner": "Mobile UX Team",
+      "aliases": [
+        "many",
+        "updat",
+        "restriction",
+        "soo",
+        "need"
+      ],
+      "example_quotes": [
+        "too many restrictions on content I want it to create, annoying"
+      ],
+      "first_seen": "2025-11-18",
+      "last_seen": "2025-11-20",
+      "size": 13,
+      "status": "open"
+    },
+    {
+      "issue_id": "ISS-021",
+      "title": "App slow / poor performance",
+      "description": "Users report slow performance, lag or waiting for results.",
+      "component": "ui_ux",
+      "owner": "Mobile UX Team",
+      "aliases": [
+        "bad",
+        "bad app",
+        "slow",
+        "number",
+        "ai"
+      ],
+      "example_quotes": [],
+      "first_seen": "2025-11-18",
+      "last_seen": "2025-11-20",
+      "size": 13,
+      "status": "open"
+    },
+    {
+      "issue_id": "ISS-022",
+      "title": "Paid features / editor and PDF unavailable",
+      "description": "Paid users report that the word editor, PDF or other paid features are down.",
+      "component": "billing_account",
+      "owner": "Account & Billing Team",
+      "aliases": [
+        "paid",
+        "worst",
+        "experience",
+        "worst experience",
+        "available"
+      ],
+      "example_quotes": [
+        "word editor and PDF has been down for days. I am a paid customer"
+      ],
+      "first_seen": "2025-11-18",
+      "last_seen": "2025-11-20",
+      "size": 12,
+      "status": "open"
+    },
+    {
+      "issue_id": "ISS-023",
+      "title": "Image generation takes too long",
+      "description": "Users report that generating or forming images takes too long.",
+      "component": "upload_files",
+      "owner": "Files & Attachments Team",
+      "aliases": [
+        "tak",
+        "image",
+        "tak long",
+        "long",
+        "time"
+      ],
+      "example_quotes": [
+        "takes to long to form images"
+      ],
+      "first_seen": "2025-11-19",
+      "last_seen": "2025-11-20",
+      "size": 12,
+      "status": "open"
+    },
+    {
+      "issue_id": "ISS-024",
+      "title": "Positive appreciation",
+      "description": "Positive feedback with no actionable defect or feature request.",
+      "component": "model_quality",
+      "owner": "Model Quality Team",
+      "aliases": [
+        "ever",
+        "worst app",
+        "worst",
+        "app ever",
+        "app"
+      ],
+      "example_quotes": [
+        "Bestest AI friend ever ❤️❤️💯"
+      ],
+      "first_seen": "2025-11-19",
+      "last_seen": "2025-11-20",
+      "size": 8,
+      "status": "out_of_scope"
+    }
+  ]
+}

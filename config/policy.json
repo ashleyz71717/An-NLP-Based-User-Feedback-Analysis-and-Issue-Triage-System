@@ -1,0 +1,76 @@
+{
+  "app_package": "com.openai.chatgpt",
+  "history_cutoff": "2025-11-21",
+  "catalog_clusters": 24,
+  "taxonomy": {
+    "bug": "Reports a concrete malfunction, crash, error, failure, broken feature, or data/access problem.",
+    "feature_request": "Asks for a new feature, capability, integration, or improvement that does not yet exist.",
+    "question": "Asks how to use the app, seeks information or help, without reporting a defect.",
+    "praise": "Positive appreciation with no actionable defect or request.",
+    "other": "Spam, off-topic, pure emoji, or a vague complaint with no actionable detail."
+  },
+  "components": [
+    {
+      "id": "billing_account",
+      "name": "Billing & Account",
+      "owner": "Account & Billing Team",
+      "keywords": ["plus", "subscription", "billing", "payment", "charge", "charged", "refund", "pay", "price", "plan", "premium", "login", "log in", "sign in", "sign up", "password", "account", "banned", "ban", "access", "verify", "otp", "code"]
+    },
+    {
+      "id": "upload_files",
+      "name": "Files & Attachments",
+      "owner": "Files & Attachments Team",
+      "keywords": ["upload", "attach", "attachment", "pdf", "file", "document", "doc", "image", "photo", "picture", "screenshot", "link", "drive", "download", "export", "import"]
+    },
+    {
+      "id": "voice_audio",
+      "name": "Voice & Audio",
+      "owner": "Voice Team",
+      "keywords": ["voice", "audio", "mic", "microphone", "speak", "speaking", "speech", "talk", "call", "transcript", "transcribe", "listen", "sound"]
+    },
+    {
+      "id": "stability_performance",
+      "name": "Stability & Performance",
+      "owner": "App Reliability Team",
+      "keywords": ["crash", "crashes", "crashing", "freeze", "frozen", "slow", "lag", "lagging", "stuck", "loading", "load", "error", "bug", "broken", "not working", "doesn't work", "cant", "cannot", "fail", "failed", "fails", "500", "server", "outage", "down", "refresh", "restart"]
+    },
+    {
+      "id": "model_quality",
+      "name": "Model & Response Quality",
+      "owner": "Model Quality Team",
+      "keywords": ["answer", "answers", "response", "reply", "wrong", "incorrect", "inaccurate", "hallucinat", "memory", "context", "forget", "token", "limit", "prompt", "gpt", "model", "censor", "refuse", "refusal", "filter", "safe", "safety", "language", "translate"]
+    },
+    {
+      "id": "ui_ux",
+      "name": "Mobile UX",
+      "owner": "Mobile UX Team",
+      "keywords": ["ui", "ux", "design", "button", "screen", "layout", "theme", "dark mode", "notification", "interface", "keyboard", "font", "widget", "update", "version", "android", "app"]
+    },
+    {
+      "id": "general",
+      "name": "General / Needs Classification",
+      "owner": "Triage Ops",
+      "keywords": []
+    }
+  ],
+  "risk_keywords": ["privacy", "private", "security", "hacked", "data loss", "lost my data", "deleted", "charged twice", "unauthorized", "personal information", "government id", "id card", "under 18", "gdpr", "legal", "lawsuit"],
+  "priority_rules": {
+    "p0_keywords": ["data loss", "lost my data", "privacy", "security", "hacked", "charged twice", "unauthorized", "outage", "cannot log in", "can't log in"],
+    "p1_keywords": ["crash", "crashing", "cannot upload", "can't upload", "not working", "failed", "error", "billing", "refund"],
+    "burst_threshold": 3
+  },
+  "thresholds": {
+    "type_conf_auto": 0.75,
+    "match_conf_auto": 0.80,
+    "match_margin_auto": 0.15,
+    "new_issue_conf_auto": 0.80,
+    "ignore_conf_auto": 0.85,
+    "min_text_chars": 20
+  },
+  "llm": {
+    "base_url": "https://openrouter.ai/api/v1",
+    "model": "",
+    "max_tokens": 2600,
+    "temperature": 0.0
+  }
+}

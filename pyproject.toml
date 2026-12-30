@@ -1,9 +1,15 @@
 [project]
-name = "16"
-version = "0.1.0"
+name = "feedback-triage"
+version = "1.0.0"
+description = "Evidence-first English AI-app feedback classification and issue triage system"
+readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [
     "nltk>=3.10.4",
     "scikit-learn>=1.9.1",
     "streamlit>=1.68.0",
+    "pandas>=2.0",
 ]
+
+[project.scripts]
+feedback-triage = "feedback_triage.cli:main"

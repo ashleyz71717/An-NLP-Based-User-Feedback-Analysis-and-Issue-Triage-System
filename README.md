@@ -1,84 +1,91 @@
-# 英文用户反馈智能分析与问题分诊系统
+# AI 应用反馈分诊台（AI Feedback Triage）
 
-## 项目简介
+> 把英文 AI 应用用户评论批量变成**有证据、可派发的问题队列**：自动分类、匹配已有问题、生成新问题草稿，低置信与高风险交给人工复核。
+> 本仓库由课程设计的 v0 原型（TF-IDF + 全人工分诊）演进而来；v0 代码保留在 [`legacy/`](legacy/)，作为对比基线 B0。
 
-面向海外 AI 产品的用户反馈处理场景，以 ChatGPT 英文用户反馈为例，构建集文本分析、相似反馈检索、人工分诊和数据校验于一体的系统原型。
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-blue.svg)](pyproject.toml)
 
-## 核心功能
+## 业务问题
 
-- **数据处理：** 数据筛选、时间切分、去重及有效性校验。
-- **自然语言处理：** 分句、分词、文本标准化及 Bigram-PMI 词语搭配分析。
-- **相似度检索：** 基于 TF-IDF 和余弦相似度实现历史反馈 Top-3 检索。
-- **降维与评估：** 基于 Truncated SVD 实现矩阵降维，通过 Hit@3 对比检索效果。
-- **人工分诊：** 支持关联已有问题、登记新问题及待复核。
-- **数据管理：** SQLite 持久化存储、反馈明细与问题汇总导出、Java 数据一致性校验。
+| 谁用 | 输入 | 输出 | 交给谁 | 为什么省人工 | 何时仍需人工 |
+|---|---|---|---|---|---|
+| AI 应用的产品 / 客服 / 社区运营 | 新评论 CSV + 冻结的历史 canonical issue 库 + 策略配置 | 类型、组件/负责人、优先级、匹配的已有 issue 或 NEW、置信度、证据原话、处置建议、理由与成本 | 自动入队（按负责人分组），新问题只出草稿 | 同一问题一次复核、常规问题按证据与阈值自动处置 | 低置信、分差小、新问题、风险词（隐私/安全/误扣费/年龄验证）、文本过短、模型失败 |
 
-## 技术栈
+## 评估结果（150 条统一标注集）
 
-Python 3.11 · NLTK · scikit-learn · Streamlit · SQLite · Java · uv
+| 方法 | Macro-F1 [95%CI] | Hit@1 | Hit@3 [95%CI] | 处置准确率 | 自动覆盖率 | 自动处置精确率 | tokens/100条 |
+|---|---|---|---|---|---|---|---|
+| **B0** TF-IDF cosine + 规则分类 | 0.320 [0.267,0.372] | 0.415 | 0.585 [0.415,0.732] | 0.340 | 0.400 | 0.850 | 0 |
+| **B1** BM25 + TF-IDF RRF + 规则分类 | 0.320 [0.267,0.372] | 0.415 | 0.585 [0.415,0.732] | 0.340 | 0.400 | 0.850 | 0 |
+| **B2** LLM 分类 + 检索工具 + 策略门 | 需自行配置免费 API 后运行 `eval` 补齐 | — | — | — | — | — | — |
 
-## 项目结构
+B0/B1 是纯离线基线：短评与噪声使规则分类 Macro-F1 仅 0.320，但按证据与阈值自动处置的 40% 样本精确率达 0.850，适合作为低成本基线；语义分类、同义改写匹配与新兴问题识别由 B2 验证。完整指标、各类 P/R/F1、失败案例与 bootstrap 置信区间见 [`reports/eval.md`](reports/eval.md)，标注口径见 [`eval/annotation_guide.md`](eval/annotation_guide.md)。
 
-```text
-ai-feedback-triage/
-├── README.md                    # 项目介绍和运行说明
-├── pyproject.toml               # Python 项目与依赖配置
-├── uv.lock                      # 依赖版本锁定
-├── .gitignore                   # 排除无需上传的文件
-├── app.py                       # 人工复核界面、存储与导出
-├── prepare_pilot.py             # 数据筛选与样本构建
-├── preprocess_feedback.py       # 文本预处理
-├── import_feedback.py           # 相似反馈检索、SVD 与评估
-├── feedback_collocations.py     # 词语搭配分析
-├── data/
-│   └── feedback_eval_labels.csv # 评估用相关性标注
-└── java/
-    ├── ReviewExportCheck.java   # 导出数据一致性校验
-    └── TriageSummary.java       # 读取并展示分诊摘要
-```
-
-## 运行方式
-
-准备 Python 3.11 或更高版本与 uv。仓库不含评论正文及样本数据，请在确认许可后自行获取原始数据集，保存为项目根目录的 `reviews_all_GenAI.csv`。使用锁文件安装项目依赖（已包含 Streamlit）：
+## 快速开始
 
 ```bash
 uv sync --locked
-uv run python -m nltk.downloader punkt_tab
-uv run python prepare_pilot.py
+uv run python -m unittest discover -s tests -v
+# 打开分诊工作台（使用仓库自带的样例反馈与问题库）
+uv run python -m feedback_triage ui
 ```
 
-执行相似反馈检索：
+### 完整复现评测
 
-```bash
-uv run python import_feedback.py
+1. 下载数据集 [DOI 10.17632/dnkdxxdpzk.1](https://doi.org/10.17632/dnkdxxdpzk.1)（CC BY 4.0），将 `reviews_all_GenAI.csv` 放到 `data/raw/`。
+2. **申请你自己的免费 API（仅 B2 需要；B0/B1 与工作台完全离线）**  
+   本项目不包含任何个人密钥或私有代理地址。请自行到提供免费模型/免费额度的 **OpenAI 兼容平台**申请 API Key（例如 OpenRouter 的 Free Models、Groq、SiliconFlow、DeepSeek 等），在模型列表中选择标注 `Free` 的模型（具体名称以平台实时列表为准），然后在本地设置环境变量：
+   ```powershell
+   # Windows PowerShell（仅保存在当前终端，不要提交到仓库）
+   $env:TRIAGE_LLM_BASE_URL = "https://openrouter.ai/api/v1"   # 改为所选平台的 OpenAI 兼容地址
+   $env:TRIAGE_LLM_MODEL    = "<所选免费模型 ID>"
+   $env:TRIAGE_LLM_API_KEY  = "<你申请的免费 API Key>"
+   ```
+   也支持 `OPENAI_API_KEY` 作为密钥变量名；所有参数均可通过环境变量覆盖，不写死任何平台或模型。
+3. 重建问题库、抽样与评测：
+   ```bash
+   uv run python -m feedback_triage build-catalog   # 历史窗口聚类 + LLM 命名，带磁盘缓存
+   uv run python -m feedback_triage sample-eval     # 时间切分后分层抽样 150 条
+   uv run python -m feedback_triage eval --workers 5  # B0/B1/B2 同一评估集 + bootstrap CI
+   uv run python -m feedback_triage ui
+   ```
+
+## 目录结构
+
+```text
+feedback-triage/
+├─ config/policy.json        # 标签定义、组件→负责人、风险词、优先级与阈值（外置可配）
+├─ feedback_triage/
+│  ├─ ingest.py  preprocess.py  retrieval.py  catalog.py
+│  ├─ llm_client.py          # OpenAI 兼容客户端 + 磁盘缓存 + token 用量记录
+│  ├─ engines.py             # B0 / B1 / B2 三种可比引擎
+│  ├─ policy.py              # 确定性策略门（自动 vs 人工）
+│  ├─ store.py  evaluator.py  ui.py  cli.py
+├─ data/issue_catalog.json   # 冻结的 24 个 canonical issue（历史窗口构建）
+├─ eval/sample_feedback.csv  # 150 条分层抽样反馈
+├─ eval/labels.csv           # 统一评估标签
+├─ reports/eval.md           # 自动生成的对比报告
+├─ docs/                     # product / research / architecture / interview
+├─ tests/                    # 单元测试（无需 API）
+└─ legacy/                   # v0 原始脚本与 Java 校验
 ```
 
-执行评估实验（先生成评估样本）：
+## 设计与调研
 
-```bash
-uv run python prepare_pilot.py --eval
-uv run python import_feedback.py --eval
-```
+- [产品定义与业务口径](docs/product.md)（含四类概念的严格分离）
+- [同类项目调研](docs/research.md)（GitHub Issue 自动分流四条路线 + VoC 平台）
+- [系统架构](docs/architecture.md)
 
-启动分诊工作台：
+## 局限
 
-```bash
-uv run python -m streamlit run app.py
-```
+- 当前 `reports/eval.md` 只包含离线 B0/B1 结果；B2 代码已就绪，需用户配置自备免费 API 后运行 `eval` 对比。
+- 评估集 150 条、单一应用单一时间段、英文短评；`question` 类无样本；样本含非英语噪声，v1 统一归为 `other`。
+- 问题库由历史窗口聚类 + 人工策展标题/描述生成（离线完成，不依赖外部 LLM），组件/负责人为关键词规则映射。
+- 标签由助手按规范逐条判读生成，非双人独立人工金标，建议答辩前抽检复核（见 `eval/annotation_guide.md`）。
+- 问题库由历史数据自动聚类生成，组件/负责人是关键词规则映射；生产环境需人工策展、合并同义 issue、维护状态与归档。
+- 未接入 PII 脱敏、多语言、向量模型与真实工单系统；LLM 输出成本与延迟受免费 API 速率影响。
 
-展示评估模式生成的分诊摘要（从项目根目录运行，需要 Java 11 或更高版本的 JDK）：
+## 数据与许可
 
-```bash
-java java/TriageSummary.java
-```
-
-也可在命令末尾指定其他 TSV 路径。
-
-## 数据与实验
-
-- 原始数据集：70,000 条生成式 AI 产品评论，其中包含 10,000 条 ChatGPT 评论。
-- 单组实验样本：15 条历史反馈、5 条模拟新到反馈。
-- 评估方法：TF-IDF 与 SVD 检索结果对比、Hit@3。
-- 数据来源：https://doi.org/10.17632/dnkdxxdpzk.1
-
-当前项目为功能验证原型，尚需扩大评估样本与人工标注规模，以进一步验证检索效果。
+代码：MIT。数据：Üstün Özen, Fatih Demir (2026), *User Perception of Generative AI in Mobile Applications: Google Play Store Reviews Dataset*, Mendeley Data V1, DOI `10.17632/dnkdxxdpzk.1`，CC BY 4.0（详见 `CITATION.cff`）。
